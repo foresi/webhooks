@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Webhooks\Infrastructure\Column;
+namespace Foresi\Webhooks\Integration\Ui\Column;
 
 use Foresi\Shared\Domain\View\AttributeType;
 use Foresi\Ui\Contract\Attribute;

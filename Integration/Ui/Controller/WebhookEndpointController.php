@@ -6,13 +6,13 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Webhooks\Infrastructure\Controller;
+namespace Foresi\Webhooks\Integration\Ui\Controller;
 
 use Foresi\Shared\Application\View\ListSlot;
 use Foresi\Shared\Infrastructure\View\FilterSheet;
+use Foresi\Ui\Contract\ListTables;
 use Foresi\Ui\Contract\Opens;
 use Foresi\Ui\Contract\WorkingState;
-use Foresi\Ui\View\ListTable;
 use Foresi\Webhooks\Application\DeliveryNotRedeliverable;
 use Foresi\Webhooks\Application\InvalidWebhookEndpoint;
 use Foresi\Webhooks\Application\InvalidWebhookUrl;
@@ -33,9 +33,10 @@ use Foresi\Webhooks\Application\WebhookNotAllowed;
 use Foresi\Webhooks\Application\WebhookSecretsUnavailable;
 use Foresi\Webhooks\Domain\WebhookEndpoint;
 use Foresi\Webhooks\Domain\WebhookSecret;
-use Foresi\Webhooks\Infrastructure\Column\WebhookAttemptColumns;
-use Foresi\Webhooks\Infrastructure\Column\WebhookDeliveryColumns;
-use Foresi\Webhooks\Infrastructure\Column\WebhookEndpointColumns;
+use Foresi\Webhooks\Infrastructure\Mail\EndpointDisabledMailer;
+use Foresi\Webhooks\Integration\Ui\Column\WebhookAttemptColumns;
+use Foresi\Webhooks\Integration\Ui\Column\WebhookDeliveryColumns;
+use Foresi\Webhooks\Integration\Ui\Column\WebhookEndpointColumns;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -62,7 +63,7 @@ final class WebhookEndpointController extends AbstractController
 {
     public const string ROUTE = 'app_webhooks';
     public const string NEW_ROUTE = 'app_webhook_new';
-    public const string SHOW_ROUTE = 'app_webhook';
+    public const string SHOW_ROUTE = EndpointDisabledMailer::ENDPOINT_ROUTE;
     public const string EDIT_ROUTE = 'app_webhook_edit';
     public const string ROTATE_ROUTE = 'app_webhook_rotate';
     public const string SECRET_ROUTE = 'app_webhook_secret';
@@ -85,7 +86,7 @@ final class WebhookEndpointController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly ClockInterface $clock,
         private readonly WebhookEndpointLists $lists,
-        private readonly ListTable $listTable,
+        private readonly ListTables $listTable,
         private readonly FilterSheet $filterSheet,
         private readonly WebhookDeliveryLists $deliveryLists,
         private readonly WebhookAttemptLists $attemptLists,

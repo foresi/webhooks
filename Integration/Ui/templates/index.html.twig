@@ -27,7 +27,7 @@
         <twig:Ui:FilterBar :id="t.id ~ '-filters'" :search="t.search" :action="path('app_webhooks')" :keep="t.keep"
             :conditions="t.chips" :quick="t.quick" :viewBar="t.viewBar" :builder="t.builder" :empty="t.rows is empty">
         </twig:Ui:FilterBar>
-        <twig:Ui:DataTable :caption="'webhooks.title'|trans" :columns="t.columns" :rows="t.rows" :resizable="true" :widthsParam="t.widthsParam" :actionToken="csrf_token(constant('Foresi\\Webhooks\\Infrastructure\\Controller\\WebhookEndpointController::TOKEN'))">
+        <twig:Ui:DataTable :caption="'webhooks.title'|trans" :columns="t.columns" :rows="t.rows" :resizable="true" :widthsParam="t.widthsParam" :actionToken="csrf_token(constant('Foresi\\Webhooks\\Integration\\Ui\\Controller\\WebhookEndpointController::TOKEN'))">
             <twig:block name="empty">
                 {% if t.filtered or t.view != '' %}
                     <twig:Ui:EmptyState icon="search" :title="'webhooks.empty.filtered_title'|trans">

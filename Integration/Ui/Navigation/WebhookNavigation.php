@@ -6,14 +6,14 @@
 
 declare(strict_types=1);
 
-namespace Foresi\Webhooks\Infrastructure\Navigation;
+namespace Foresi\Webhooks\Integration\Ui\Navigation;
 
 use Foresi\Ui\Contract\Navigation\CoreNavigationAreas;
 use Foresi\Ui\Contract\Navigation\NavigationArea;
 use Foresi\Ui\Contract\Navigation\NavigationItem;
 use Foresi\Ui\Contract\Navigation\NavigationItemProvider;
 use Foresi\Webhooks\Application\WebhookAccess;
-use Foresi\Webhooks\Infrastructure\Controller\WebhookEndpointController;
+use Foresi\Webhooks\Integration\Ui\Controller\WebhookEndpointController;
 
 /**
  * The webhook endpoints in the settings, next to the API access, for a person

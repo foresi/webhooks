@@ -16,7 +16,7 @@
 
 {% block dialog_body %}
     <form method="post" id="webhook-form" action="{{ path('app_webhook_edit', {id: endpoint.id}) }}" class="grid gap-4" novalidate>
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Webhooks\\Infrastructure\\Controller\\WebhookEndpointController::TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\Webhooks\\Integration\\Ui\\Controller\\WebhookEndpointController::TOKEN')) }}">
         {% include '@Webhooks/_fields.html.twig' %}
     </form>
 {% endblock %}
